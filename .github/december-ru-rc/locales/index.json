@@ -1,0 +1,46 @@
+{
+  "default": "en",
+  "legacyDefault": "ru",
+  "locales": {
+    "ru": {
+      "label": "Русский",
+      "released": true,
+      "privacy": "/privacy.html",
+      "privacyVersion": "2.4",
+      "links": {
+        "support": "https://peaceful-world.org/help/ru"
+      },
+      "ai": {
+        "agentId": "agent_review_local_only"
+      }
+    },
+    "en": {
+      "label": "English",
+      "released": true
+    },
+    "uk": {
+      "label": "Українська",
+      "released": true
+    },
+    "es": {
+      "label": "Español",
+      "released": true
+    },
+    "pt-br": {
+      "label": "Português (Brasil)",
+      "released": true
+    },
+    "pt-pt": {
+      "label": "Português (Portugal)",
+      "released": true
+    },
+    "fr": {
+      "label": "Français",
+      "released": true
+    },
+    "id": {
+      "label": "Bahasa Indonesia",
+      "released": true
+    }
+  }
+}
