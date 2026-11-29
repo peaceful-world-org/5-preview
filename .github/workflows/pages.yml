@@ -90,6 +90,23 @@ jobs:
           node -e 'const b=require("node:fs").readFileSync(process.argv[1]); if (b.length>524288||b.length<100||b.subarray(0,8).toString("hex")!=="89504e470d0a1a0a") process.exit(1)' "$ROOT/google-signin-g.png"
           echo "Owner pilot entry syntax and local Google asset verified."
 
+      - name: Assemble and verify isolated December RU RC
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin e69f48874b5e016c3e04d830f8f45d594dcbd456
+          node .github/december-ru-rc/build.mjs
+          python3 -m venv "$RUNNER_TEMP/december-preview-venv"
+          "$RUNNER_TEMP/december-preview-venv/bin/pip" -q install playwright
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/december-preview-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          "$RUNNER_TEMP/december-preview-venv/bin/python" .github/december-ru-rc/smoke.py december-ru-rc-20261129-2e9c815
+          kill "$server"
+          trap - EXIT
+          rm -rf .github/december-ru-rc/
+          echo "Verified isolated guest-only December RC; no production writes."
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
