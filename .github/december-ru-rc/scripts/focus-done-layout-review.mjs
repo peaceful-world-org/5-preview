@@ -31,9 +31,10 @@ export function applyDoneLayoutReview(files){
 #done .pw-world-done-tools > #pwWorldDoneOpen {
   align-self:center;max-width:100%;margin:0 auto;
 }
+#done #pwWorldDoneActions {grid-auto-rows:1fr}
 #done #pwWorldDoneActions > .pw-world-tool {
   grid-column:auto;grid-row:auto;justify-self:stretch;align-self:stretch;
-  width:100%;min-height:44px;margin:0;
+  width:100%;min-height:44px;margin:0;transition:none;
   color:var(--muted);background:transparent;text-decoration:none;
   font:inherit;font-size:.81rem;font-weight:620;line-height:1.35;
 }
