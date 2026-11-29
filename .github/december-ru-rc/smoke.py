@@ -39,6 +39,7 @@ with sync_playwright() as p:
     for width,height in [(320,640),(390,844),(1280,800)]:
         page.set_viewport_size({'width':width,'height':height})
         for theme in ['light','dark']:
+            page.mouse.move(1,1)
             page.evaluate("theme=>document.documentElement.dataset.pwTheme=theme",theme)
             page.wait_for_function("()=>document.querySelector('[data-pw-ai-guide-trigger=\"done\"]')?.getBoundingClientRect().width>0")
             geom=page.evaluate("""()=>{
