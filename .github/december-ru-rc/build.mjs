@@ -37,6 +37,7 @@ const files=prepare(preview,qa,rootStub,appLocales,{googleEnabled:false,completi
 for(const p of ['vendor-supabase.js','account-config.js','remote-ledger.mjs','sync-coordinator.mjs','preview-account.mjs','existing-auth-sdk.mjs','production-entry.mjs','google-flow.mjs','root-google-handoff.mjs','web-auth-route.mjs','ru-google-page.mjs','ru-email-handoff.mjs'])files.delete('progress-v2/'+p);
 const patch=(p,a,b,n=1)=>files.set(p,strict(files.get(p),a,b,n));
 let html=files.get('index.html');
+html=strict(html,'id="pwReviewBanner"','id="pwOriginalPilotBanner"');
 html=strict(html,'  <script src="progress-v2/vendor-supabase.js"></script>\n  <script src="progress-v2/account-config.js"></script>\n','');
 html=strict(html,"script-src 'self' 'unsafe-inline' https://unpkg.com/@elevenlabs/convai-widget-embed;","script-src 'self' 'unsafe-inline';");
 html=strict(html,"connect-src 'self' https://iugzwpsjtciyetlomkjo.supabase.co https://api.elevenlabs.io wss://api.elevenlabs.io;","connect-src 'self';");
