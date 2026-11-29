@@ -107,6 +107,14 @@ jobs:
           rm -rf .github/december-ru-rc/
           echo "Verified isolated guest-only December RC; no production writes."
 
+      - name: Save actual completion-screen captures
+        uses: actions/upload-artifact@v4
+        with:
+          name: december-ru-done-layout-review
+          path: ${{ runner.temp }}/december-done-visual/*.png
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 

@@ -32,6 +32,36 @@ with sync_playwright() as p:
     page.locator('#done.active').wait_for()
     assert page.locator('#doneTitle').inner_text()=='Спасибо за это время.'
     assert page.evaluate("()=>window.PW_PROGRESS_PREVIEW.totals.practices")==1
+    # Owner screenshot regression: test actual relative positions, not just visibility.
+    # The old pilot placed the AI control across both columns and left Support alone.
+    visual_dir=Path(__import__('os').environ['RUNNER_TEMP'])/'december-done-visual'
+    visual_dir.mkdir(exist_ok=True)
+    for width,height in [(320,640),(390,844),(1280,800)]:
+        page.set_viewport_size({'width':width,'height':height})
+        for theme in ['light','dark']:
+            page.evaluate("theme=>document.documentElement.dataset.pwTheme=theme",theme)
+            page.wait_for_function("()=>document.querySelector('[data-pw-ai-guide-trigger=\"done\"]')?.getBoundingClientRect().width>0")
+            geom=page.evaluate("""()=>{
+                const sels=['#feedbackBtn','[data-pw-ai-guide-trigger="done"]','#supportBtn','#shareBtn'];
+                const rect=sel=>{const e=document.querySelector(sel),r=e.getBoundingClientRect(),s=getComputedStyle(e);
+                    return {x:r.x,y:r.y,w:r.width,h:r.height,b:r.bottom,right:r.right,color:s.color,decoration:s.textDecorationLine,visible:!!(r.width&&r.height)}};
+                return {buttons:sels.map(rect),map:rect('#pwWorldDoneOpen'),back:rect('#pwModeBack'),footer:rect('.pw-world-done-meta'),privacy:rect('.pw-world-done-meta [data-i18n-link="privacy"]'),expert:rect('#pwWorldExpertDone')};
+            }""")
+            a,b,c,d=geom['buttons']
+            assert all(x['visible'] and x['h']>=43 and x['x']>=-1 and x['right']<=width+1 for x in [a,b,c,d]),geom
+            assert abs(a['y']-b['y'])<=1 and abs(c['y']-d['y'])<=1 and c['y']>=max(a['b'],b['b'])-1,geom
+            assert abs(a['x']-c['x'])<=1 and abs(b['x']-d['x'])<=1 and b['x']>=a['right']-1,geom
+            assert max(x['w'] for x in [a,b,c,d])-min(x['w'] for x in [a,b,c,d])<=1,geom
+            assert len(set(x['color'] for x in [a,b,c,d]))==1 and all(x['decoration']=='none' for x in [a,b,c,d]),geom
+            assert geom['back']['b']<=geom['map']['y']+1 and geom['map']['b']<=min(a['y'],b['y'])+1,geom
+            assert all(geom[k]['visible'] for k in ['map','footer','expert','privacy']) and geom['footer']['y']>=max(c['b'],d['b'])-1,geom
+            page.evaluate("()=>{document.querySelector('#done').scrollTop=0;window.scrollTo(0,0)}")
+            page.screenshot(path=str(visual_dir/f'done-free-{width}-{theme}.png'),animations='disabled')
+    assert page.locator('#pwWorldDoneOpen').inner_text()=='Посмотреть карту развития'
+    assert page.locator('#pwWorldExpertDone').get_attribute('href').startswith('mailto:hello@peaceful-world.org')
+    assert page.locator('.pw-world-done-meta [data-i18n-link="privacy"]').get_attribute('href')=='./privacy.html'
+    print('PASS completion layout: 2x2 geometry, map, footer, equal styles at 320/390/1280 in light/dark.')
+    page.set_viewport_size({'width':390,'height':844})
     page.locator('#feedbackBtn').click()
     page.locator('#feedback.active').wait_for()
     page.locator('#feedbackText').fill('Синтетический тест без личных данных.')
@@ -50,8 +80,10 @@ with sync_playwright() as p:
     page.locator('elevenlabs-convai').wait_for(state='visible')
     assert 'ElevenLabs не подключён' in page.locator('elevenlabs-convai').inner_text()
     page.locator('elevenlabs-convai button').click()
-    page.locator('#pwModeBack').click()
+    page.locator('#pwWorldDoneOpen').click()
     page.locator('#home.active').wait_for()
+    page.locator('#pwWorldDetails').wait_for(state='visible')
+    assert page.locator('#pwWorldOpen').get_attribute('aria-expanded')=='true'
     assert page.evaluate("()=>window.PW_PROGRESS_PREVIEW.totals.practices")==1
     assert page.evaluate("()=>Object.keys(localStorage).every(k=>k.startsWith('pw-december-ru-rc-2e9c815:'))")
     assert not outside,outside

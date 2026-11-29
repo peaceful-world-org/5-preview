@@ -8,6 +8,7 @@ import {applyPracticeIntros} from './scripts/focus-intro-overlay.mjs';
 import {applyGuidedExtension} from './scripts/focus-guided-extension-overlay.mjs';
 import {applyRuEditorialR2,RU_EDITORIAL_R2_VERSION} from './scripts/focus-ru-editorial-r2.mjs';
 import {applyFocusCompletionServices} from './scripts/focus-completion-services.mjs';
+import {applyDoneLayoutReview} from './scripts/focus-done-layout-review.mjs';
 import {accountEntryCSS,patchFocusHomeLayout,focusHomeLayoutCSS} from './scripts/web-account-entry.mjs';
 const stage=dirname(fileURLToPath(import.meta.url));
 const target='december-ru-rc-20261129-2e9c815';
@@ -34,6 +35,7 @@ const guestModules=new Set(['ledger-contract.mjs','local-ledger.mjs','legacy-imp
 const preview=p=>{if(p==='progress-v2/vendor-supabase.js')return '// Excluded SDK.';const b=execFileSync('git',['show',pin+':'+sourceDir+p],{maxBuffer:20*1024*1024});return /\.(png|mp3)$/.test(p)?b:b.toString('utf8')};
 const qa=p=>p==='account-panel.mjs'?get('guest-account-panel.mjs'):guestModules.has(p)?get('qa/progress-v2/'+p):'// Excluded from guest derivative.\n';
 const files=prepare(preview,qa,rootStub,appLocales,{googleEnabled:false,completionServices:{feedback:get('feedback.js'),aiGuide:ai,ruConfig:appLocales.ru}});
+applyDoneLayoutReview(files);
 for(const p of ['vendor-supabase.js','account-config.js','remote-ledger.mjs','sync-coordinator.mjs','preview-account.mjs','existing-auth-sdk.mjs','production-entry.mjs','google-flow.mjs','root-google-handoff.mjs','web-auth-route.mjs','ru-google-page.mjs','ru-email-handoff.mjs'])files.delete('progress-v2/'+p);
 const patch=(p,a,b,n=1)=>files.set(p,strict(files.get(p),a,b,n));
 let html=files.get('index.html');
@@ -86,7 +88,7 @@ for(const [path,value] of files){
  if(path!=='review-storage.js'&&/\.(?:m?js|html)$/.test(path)&&/\b(?:localStorage|sessionStorage)\b/.test(value))throw Error('Unscoped storage '+path);
 }
 const assets=Object.fromEntries([...files].sort(([a],[b])=>a.localeCompare(b)).map(([p,v])=>[p,sha(v)]));
-const meta={kind:'isolated guest-only RC derivative',source_head:sourceHead,pinned_preview:pin,reference_qa:46286811750,reference_generation:'6d8a4598bd9e12a55d63e9177028148fda4052c9265ce4524215f7d1947d0727',editorial:'focus-ru-r3-20261129',namespace:'pw-december-ru-rc-2e9c815:',database:'pw-december-ru-rc-2e9c815',cloud:false,oauth:false,feedback:'local simulation',ai:'local consent stub',service_worker:false,guided_extension:false,assets,generation:sha(JSON.stringify(assets))};
+const meta={kind:'isolated guest-only RC derivative',source_head:sourceHead,pinned_preview:pin,reference_qa:46286811750,reference_generation:'6d8a4598bd9e12a55d63e9177028148fda4052c9265ce4524215f7d1947d0727',editorial:'focus-ru-r3-20261129',layout_review:'done-restoration-v2',namespace:'pw-december-ru-rc-2e9c815:',database:'pw-december-ru-rc-2e9c815',cloud:false,oauth:false,feedback:'local simulation',ai:'local consent stub',service_worker:false,guided_extension:false,assets,generation:sha(JSON.stringify(assets))};
 files.set('review-meta.json',JSON.stringify(meta,null,2)+'\n');
 for(const [path,value] of files){const out=join(dest,path);mkdirSync(dirname(out),{recursive:true});writeFileSync(out,value,{flag:'wx'});if(/\.(?:m?js)$/.test(path))execFileSync(process.execPath,['--check',out]);if(path!=='review-meta.json'&&sha(readFileSync(out))!==assets[path])throw Error('digest mismatch '+path)}
 const output=files.get('index.html');
