@@ -4765,7 +4765,18 @@ const show=(state,message)=>{let n=document.getElementById('pwV2PreviewStatus');
 const start=async()=>{await window.PW_I18N.ready;panel=await mountAccountPanel({ledger,refresh,canSwitch:()=>!active&&!free,settle:async()=>{},show});tracking=mountTrackingPanel({policy,canChange:()=>!active&&!free,getCalendar:()=>progressView(snapshot(),PW_DEMO_STATE(),prefs).calendar,reload:()=>{tracking.render();view.render();}});view=mountMyProgress({getSnapshot:snapshot,getAccount:PW_DEMO_STATE,getPreferences:()=>prefs});
 const api={get totals(){return snapshot().totals;},get recordingEnabled(){return prefs.record;},get freeSeconds(){return free?.seconds||0;},trackingState:()=>prefs,recoveryState:()=>null,inspect:async()=>snapshot(),accountState:PW_DEMO_STATE,report:e=>{console.warn('Preview:',String(e));},startGuided:async(mode,demo)=>{active={mode,ownerId:owner(),day:prefs.dates?localDay(new Date()):null,record:prefs.record&&!demo};},finishGuided:async(seconds=300)=>{if(active?.record)rows[active.ownerId].push({id:ids(),ownerId:active.ownerId,mode:active.mode,seconds,completed:true,day:active.day});active=null;await refresh();},abandonGuided:async()=>{active=null;},startFree:async()=>{free={id:ids(),ownerId:owner(),mode:'free',seconds:0,completed:false,day:prefs.dates?localDay(new Date()):null,record:prefs.record};},recordFree:async(seconds,completed)=>{if(!free)return;free.seconds=seconds;free.completed=completed;if(free.record&&seconds>0){const r=rows[free.ownerId],i=r.findIndex(x=>x.id===free.id);const row={id:free.id,ownerId:free.ownerId,mode:'free',seconds,completed,day:free.day};if(i<0)r.push(row);else r[i]=row;}if(completed)free=null;await refresh();}};
 window.PW_PROGRESS_PREVIEW=api;await refresh();document.getElementById('pwV2PreviewPanel').hidden=true;return api;};
-window.PW_PROGRESS_PREVIEW_READY=Promise.resolve().then(()=>start());
+// The parser may run microtasks before the following inline locale script.
+// Preserve the early ready promise, but start the demo only after all scripts exist.
+const demoDocumentReady=new Promise(resolve=>{
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',resolve,{once:true});
+ else resolve();
+});
+window.PW_PROGRESS_PREVIEW_READY=demoDocumentReady.then(()=>start());
+window.PW_PROGRESS_PREVIEW_READY.catch(error=>{
+ console.error('Preview initialization failed',error);
+ const n=document.getElementById('pwV2PreviewStatus'),p=document.getElementById('pwV2PreviewPanel');
+ if(n&&p){n.dataset.state='error';n.textContent='Не удалось запустить тестовый интерфейс. Обнови страницу.';p.hidden=false;}
+});
 
 })();</script>
 <script>// Candidate: exact R3 practice data, proposed editorial deltas.
