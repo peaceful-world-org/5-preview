@@ -3205,6 +3205,19 @@ html:not([data-pw-r3-home-locale="ready"]) #home #pwPracticeReminderHome{visibil
  #home #pwWorldTools .pw-world-tool{gap:6px;padding-inline:6px;font-size:.8rem}
  #home #pwMyProgress > summary > [data-progress-copy="My progress"]{gap:7px}
 }
+
+
+/* Preview v6 only: compact distribution footer. Store links are unbranded
+   text placeholders until authentic official badge files can be obtained. */
+#home #pwDownloadFooter{width:100%;max-width:none;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 0 4px;margin:12px auto 0}
+#home #pwDownloadFooter[hidden]{display:none!important}
+#home #pwDownloadFooter #homeInstallArea:not([hidden]){display:flex!important;width:min(100%,340px);margin:0 auto}
+#home #pwDownloadFooter #homeInstallBtn{display:flex;justify-content:center;align-items:center;gap:9px;min-height:44px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:14px;box-shadow:none;padding:9px 14px;white-space:normal;overflow-wrap:anywhere}
+#home #pwDownloadFooter #homeInstallBtn::before{content:"";width:18px;height:18px;flex:0 0 18px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203v12m-5-5%205%205%205-5M4%2017v4h16v-4%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+#home #pwStoreLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,340px)}
+#home #pwStoreLinks>a{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:9px;padding:8px 12px;color:var(--text);background:var(--bg);font:inherit;font-size:.86rem;font-weight:650;text-align:center;text-decoration:none}
+#home #pwDownloadFooter :is(a,button):focus-visible{outline:2px solid var(--text);outline-offset:3px}
+#home #pwDownloadFooter :is(a,button):hover{background:var(--surface,var(--bg));border-color:var(--muted)}
 </style>
 </head>
 <body>
@@ -3298,14 +3311,7 @@ html:not([data-pw-r3-home-locale="ready"]) #home #pwPracticeReminderHome{visibil
 </div>
 <a class="pw-world-expert-action" href="mailto:hello@peaceful-world.org" id="pwWorldExpertLink">Suggest an improvement</a>
 </section>
-<div class="home-install-area" hidden="" id="homeInstallArea">
-<button class="home-install-cta" data-i18n="home.install.cta" id="homeInstallBtn" type="button">Установить</button>
-<div class="install-help home-install-help" hidden="" id="homeInstallHelp">
-<p class="install-help-title" data-i18n="install.title">Как установить 5</p>
-<p class="install-help-copy" id="homeInstallHelpCopy"></p>
-<button class="install-help-close" data-i18n="install.help.close" id="homeInstallHelpClose" type="button">Понятно</button>
-</div>
-</div>
+
 <details class="howto">
 <summary data-i18n="home.howto.title">Как проходит тренировка</summary>
 <div class="howto-body">
@@ -3347,6 +3353,20 @@ html:not([data-pw-r3-home-locale="ready"]) #home #pwPracticeReminderHome{visibil
 </section>
 </div>
 </section>
+<footer id="pwDownloadFooter" aria-label="Установка приложения">
+<div class="home-install-area" hidden="" id="homeInstallArea">
+<button class="home-install-cta" data-i18n="home.install.cta" id="homeInstallBtn" type="button">Установить</button>
+<div class="install-help home-install-help" hidden="" id="homeInstallHelp">
+<p class="install-help-title" data-i18n="install.title">Как установить 5</p>
+<p class="install-help-copy" id="homeInstallHelpCopy"></p>
+<button class="install-help-close" data-i18n="install.help.close" id="homeInstallHelpClose" type="button">Понятно</button>
+</div>
+</div>
+<nav id="pwStoreLinks" aria-label="App Store · Google Play">
+<a id="pwAppleStore" href="https://apps.apple.com/app/id6824214938" target="_blank" rel="noopener noreferrer">App Store</a>
+<a id="pwGooglePlay" href="https://play.google.com/store/apps/details?id=org.peacefulworld.practice" target="_blank" rel="noopener noreferrer">Google Play</a>
+</nav>
+</footer>
 </div>
 </section>
 <section class="screen practice-screen" id="practice">
@@ -9267,7 +9287,7 @@ var i18nText = (key, fallback, vars) =>
   syncPilotCopy();
 })();
 </script>
-<aside aria-label="Режим просмотра" id="reviewDock"><span>Предпросмотр #252 + #254 · иерархия v5 · тестовые данные</span><button id="reviewSwitch" type="button">Показать аккаунт</button></aside><dialog id="reviewAccountDialog"><h3>Тестовый аккаунт</h3><p>Реальный вход, удаление аккаунта и облачная синхронизация отключены в этом автономном просмотре.</p><button id="reviewClose">Закрыть</button></dialog><script>(()=>{const toggle=document.getElementById('reviewSwitch');const dock=document.getElementById('reviewDock');const measureDock=()=>document.documentElement.style.setProperty('--review-dock-height',Math.ceil(dock.getBoundingClientRect().height)+'px');measureDock();if(typeof ResizeObserver==='function')new ResizeObserver(measureDock).observe(dock);else window.addEventListener('resize',measureDock);function update(){toggle.textContent=PW_DEMO_STATE().signedIn?'Показать гостя':'Показать аккаунт';}toggle.onclick=async()=>{if(!document.getElementById('home').classList.contains('active'))return;await PW_DEMO_SET_ACCOUNT(!PW_DEMO_STATE().signedIn);update();};document.addEventListener('pw:v2-account-state',update);document.getElementById('reviewClose').onclick=()=>document.getElementById('reviewAccountDialog').close();document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&!a.href.startsWith('blob:')){e.preventDefault();if(!a.closest('#pwFocusAccountEntry')&&!a.closest('#pwV2AccountPanel')){document.getElementById('reviewAccountDialog').showModal();}}},true);document.addEventListener('submit',e=>e.preventDefault(),true);for(const id of ['pwWebAiHome','pwWebAiDone']){const el=document.getElementById(id);if(el){const b=document.createElement('button');b.type='button';b.className='pw-world-tool';b.textContent='Спросить AI';b.onclick=()=>document.getElementById('reviewAccountDialog').showModal();el.append(b);}}})();</script><script type="module" id="pwReminderPreviewModule">
+<aside aria-label="Режим просмотра" id="reviewDock"><span>Предпросмотр #252 + #254 · иерархия v6 · тестовые данные</span><button id="reviewSwitch" type="button">Показать аккаунт</button></aside><dialog id="reviewAccountDialog"><h3>Тестовый аккаунт</h3><p>Реальный вход, удаление аккаунта и облачная синхронизация отключены в этом автономном просмотре.</p><button id="reviewClose">Закрыть</button></dialog><script>(()=>{const toggle=document.getElementById('reviewSwitch');const dock=document.getElementById('reviewDock');const measureDock=()=>document.documentElement.style.setProperty('--review-dock-height',Math.ceil(dock.getBoundingClientRect().height)+'px');measureDock();if(typeof ResizeObserver==='function')new ResizeObserver(measureDock).observe(dock);else window.addEventListener('resize',measureDock);function update(){toggle.textContent=PW_DEMO_STATE().signedIn?'Показать гостя':'Показать аккаунт';}toggle.onclick=async()=>{if(!document.getElementById('home').classList.contains('active'))return;await PW_DEMO_SET_ACCOUNT(!PW_DEMO_STATE().signedIn);update();};document.addEventListener('pw:v2-account-state',update);document.getElementById('reviewClose').onclick=()=>document.getElementById('reviewAccountDialog').close();document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&!a.href.startsWith('blob:')){e.preventDefault();if(!a.closest('#pwFocusAccountEntry')&&!a.closest('#pwV2AccountPanel')){document.getElementById('reviewAccountDialog').showModal();}}},true);document.addEventListener('submit',e=>e.preventDefault(),true);for(const id of ['pwWebAiHome','pwWebAiDone']){const el=document.getElementById(id);if(el){const b=document.createElement('button');b.type='button';b.className='pw-world-tool';b.textContent='Спросить AI';b.onclick=()=>document.getElementById('reviewAccountDialog').showModal();el.append(b);}}})();</script><script type="module" id="pwReminderPreviewModule">
 export const REMINDER_ID=52741, STORAGE_KEY="pw-practice-reminder-v1", CHANNEL="peace-practice-reminder";
 export function normalize(v){
  v=v&&typeof v==="object"?v:{};
@@ -9637,5 +9657,14 @@ if(typeof window!=='undefined'&&typeof document!=='undefined'){
 }
 
 </script>
+
+<script id="pwDownloadPreviewOnly">(()=>{
+const copy={ru:['Установить веб-приложение','Установка приложения','Установка доступна в рабочей версии, а не в тестовом предпросмотре.'],en:['Install web app','Install the app','Installation is available in the live app, not this test preview.'],uk:['Встановити вебзастосунок','Встановлення застосунку','Встановлення доступне в робочій версії, а не в тестовому перегляді.'],es:['Instalar aplicación web','Instalar la aplicación','La instalación está disponible en la aplicación publicada, no en esta vista previa.'],'pt-br':['Instalar aplicativo web','Instalar o aplicativo','A instalação está disponível no aplicativo publicado, não nesta prévia.'],'pt-pt':['Instalar aplicação web','Instalar a aplicação','A instalação está disponível na aplicação publicada, não nesta pré-visualização.'],fr:['Installer l’application web','Installer l’application','L’installation est disponible dans l’application publiée, pas dans cet aperçu.'],id:['Instal aplikasi web','Instal aplikasi','Instalasi tersedia di aplikasi yang dipublikasikan, bukan pratinjau ini.']};
+const footer=document.getElementById('pwDownloadFooter'),area=document.getElementById('homeInstallArea'),btn=document.getElementById('homeInstallBtn'),help=document.getElementById('homeInstallHelp'),msg=document.getElementById('homeInstallHelpCopy');
+const labels=()=>copy[window.PW_I18N?.locale||document.documentElement.lang]||copy.en;
+const sync=()=>{const l=labels();footer.setAttribute('aria-label',l[1]);btn.textContent=l[0];footer.hidden=!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches);if(!footer.hidden)area.hidden=false;if(!help.hidden)msg.textContent=l[2]};
+btn.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();msg.textContent=labels()[2];help.hidden=false;document.getElementById('homeInstallHelpClose').focus({preventScroll:true})},true);
+document.addEventListener('pw:locale-changed',sync);window.addEventListener('pageshow',sync);Promise.resolve(window.PW_I18N?.ready).then(sync,sync);sync();
+})();</script>
 </body>
 </html>
