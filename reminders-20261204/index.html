@@ -3076,6 +3076,13 @@ html[data-pw-progress-product] #home .practice-choice-usage,html[data-pw-progres
 #pwPracticeReminderDialog [hidden],.pw-reminder-entry[hidden]{display:none!important}
 #pwPracticeReminderDialog .pw-reminder-help,#pwPracticeReminderDialog .pw-reminder-status{font-size:.875rem;line-height:1.5;margin:12px 0}
 #pwPracticeReminderDialog .pw-reminder-status:empty{display:none}
+
+/* Home: show the voluntary reminder entry before the long skills/progress sections. */
+#home .pw-reminder-home{box-sizing:border-box;width:100%;min-height:44px;margin:0 0 6px;padding:10px 16px;border:1px solid var(--line,#aaa);border-radius:12px;background:var(--surface,var(--bg));color:var(--ink,var(--text));font:inherit;font-weight:600;white-space:normal;text-align:center;cursor:pointer}
+#home .pw-reminder-home:hover,#home .pw-reminder-home:focus-visible{border-color:currentColor}
+#home .pw-reminder-home:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#pwPracticeReminderDialog #pwReminderSubmit{min-width:0;flex:2}
+#pwPracticeReminderDialog .pw-reminder-other{display:block;width:100%;margin-top:8px;min-height:44px;text-align:center;text-decoration:underline;background:transparent;font-weight:400}
 </style>
 </head>
 <body>
@@ -9136,7 +9143,7 @@ var i18nText = (key, fallback, vars) =>
   syncPilotCopy();
 })();
 </script>
-<aside aria-label="Режим просмотра" id="reviewDock"><span>Предпросмотр #252 + #254 · тестовые данные</span><button id="reviewSwitch" type="button">Показать аккаунт</button></aside><dialog id="reviewAccountDialog"><h3>Тестовый аккаунт</h3><p>Реальный вход, удаление аккаунта и облачная синхронизация отключены в этом автономном просмотре.</p><button id="reviewClose">Закрыть</button></dialog><script>(()=>{const toggle=document.getElementById('reviewSwitch');function update(){toggle.textContent=PW_DEMO_STATE().signedIn?'Показать гостя':'Показать аккаунт';}toggle.onclick=async()=>{if(!document.getElementById('home').classList.contains('active'))return;await PW_DEMO_SET_ACCOUNT(!PW_DEMO_STATE().signedIn);update();};document.addEventListener('pw:v2-account-state',update);document.getElementById('reviewClose').onclick=()=>document.getElementById('reviewAccountDialog').close();document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&!a.href.startsWith('blob:')){e.preventDefault();if(!a.closest('#pwFocusAccountEntry')&&!a.closest('#pwV2AccountPanel')){document.getElementById('reviewAccountDialog').showModal();}}},true);document.addEventListener('submit',e=>e.preventDefault(),true);for(const id of ['pwWebAiHome','pwWebAiDone']){const el=document.getElementById(id);if(el){const b=document.createElement('button');b.type='button';b.className='pw-world-tool';b.textContent='Спросить AI';b.onclick=()=>document.getElementById('reviewAccountDialog').showModal();el.append(b);}}})();</script><script type="module" id="pwReminderPreviewModule">
+<aside aria-label="Режим просмотра" id="reviewDock"><span>Предпросмотр #252 + #254 · календарь · тестовые данные</span><button id="reviewSwitch" type="button">Показать аккаунт</button></aside><dialog id="reviewAccountDialog"><h3>Тестовый аккаунт</h3><p>Реальный вход, удаление аккаунта и облачная синхронизация отключены в этом автономном просмотре.</p><button id="reviewClose">Закрыть</button></dialog><script>(()=>{const toggle=document.getElementById('reviewSwitch');function update(){toggle.textContent=PW_DEMO_STATE().signedIn?'Показать гостя':'Показать аккаунт';}toggle.onclick=async()=>{if(!document.getElementById('home').classList.contains('active'))return;await PW_DEMO_SET_ACCOUNT(!PW_DEMO_STATE().signedIn);update();};document.addEventListener('pw:v2-account-state',update);document.getElementById('reviewClose').onclick=()=>document.getElementById('reviewAccountDialog').close();document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&!a.href.startsWith('blob:')){e.preventDefault();if(!a.closest('#pwFocusAccountEntry')&&!a.closest('#pwV2AccountPanel')){document.getElementById('reviewAccountDialog').showModal();}}},true);document.addEventListener('submit',e=>e.preventDefault(),true);for(const id of ['pwWebAiHome','pwWebAiDone']){const el=document.getElementById(id);if(el){const b=document.createElement('button');b.type='button';b.className='pw-world-tool';b.textContent='Спросить AI';b.onclick=()=>document.getElementById('reviewAccountDialog').showModal();el.append(b);}}})();</script><script type="module" id="pwReminderPreviewModule">
 export const REMINDER_ID=52741, STORAGE_KEY="pw-practice-reminder-v1", CHANNEL="peace-practice-reminder";
 export function normalize(v){
  v=v&&typeof v==="object"?v:{};
@@ -9170,6 +9177,21 @@ export function calendarICS(prefs,copy,locale,now=new Date()){
  const p=normalize(prefs),d=nextOccurrence(p,now),pad=n=>String(n).padStart(2,"0"),stamp=`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
  const utc=now.toISOString().replace(/[-:]|\.\d{3}/g,""),url="https://5.peaceful-world.org/?lang="+encodeURIComponent(locale),byday=["SU","MO","TU","WE","TH","FR","SA"][p.weekday-1];
  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Peaceful World//5 Practice Reminder//EN","CALSCALE:GREGORIAN","BEGIN:VEVENT","UID:practice-reminder@5.peaceful-world.org","DTSTAMP:"+utc,"DTSTART:"+stamp,"DURATION:PT5M","RRULE:FREQ="+(p.frequency==="weekly"?"WEEKLY;BYDAY="+byday:"DAILY"),"SUMMARY:"+escapeICS(copy.title),"DESCRIPTION:"+escapeICS(copy.body+"\n"+url),"URL:"+url,"BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:"+escapeICS(copy.title),"END:VALARM","END:VEVENT","END:VCALENDAR"].map(foldICS).join("\r\n")+"\r\n";
+}
+
+// User-initiated Calendar event editor, not calendar API authorization.
+export function googleCalendarURL(prefs,copy,locale,now=new Date()){
+ const p=normalize(prefs),start=nextOccurrence(p,now),end=new Date(start.getTime()+300000);
+ const stamp=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,"");
+ const zone=Intl.DateTimeFormat().resolvedOptions().timeZone;
+ const weekday=["SU","MO","TU","WE","TH","FR","SA"][p.weekday-1];
+ const url=new URL("https://calendar.google.com/calendar/render");
+ url.search=new URLSearchParams({action:"TEMPLATE",text:copy.title,
+   details:copy.body+"\nhttps://5.peaceful-world.org/?lang="+encodeURIComponent(locale),
+   dates:stamp(start)+"/"+stamp(end),
+   recur:"RRULE:FREQ="+(p.frequency==="weekly"?"WEEKLY;BYDAY="+weekday:"DAILY")}).toString();
+ if(zone){url.searchParams.set("ctz",zone);url.searchParams.set("stz",zone);url.searchParams.set("etz",zone);}
+ return url.href;
 }
 
 export function createNativeController({plugin,storage,platform}){
@@ -9216,7 +9238,10 @@ export const COPY=Object.freeze({
     "calendar": "Добавить в календарь",
     "calendarHelp": "Открой скачанный файл и подтверди добавление. Изменять и удалять это событие нужно в календаре.",
     "unconfirmed": "Напоминание не подтверждено.",
-    "later": "Не сейчас"
+    "later": "Не сейчас",
+    "googleCalendar": "Открыть Google Календарь",
+    "otherCalendar": "Другой календарь (.ics)",
+    "googleCalendarHelp": "Проверь повторение и уведомление в Google Календаре, затем сохрани событие. Изменять или удалять его можно там же."
   },
   "en": {
     "label": "Practice reminders",
@@ -9236,7 +9261,10 @@ export const COPY=Object.freeze({
     "calendar": "Add to calendar",
     "calendarHelp": "Open the downloaded file and confirm the import. Edit or remove this event in your calendar.",
     "unconfirmed": "No confirmed reminder.",
-    "later": "Not now"
+    "later": "Not now",
+    "googleCalendar": "Open Google Calendar",
+    "otherCalendar": "Other calendar (.ics)",
+    "googleCalendarHelp": "Check the repeat and notification settings in Google Calendar, then save. Edit or remove the event there."
   },
   "uk": {
     "label": "Нагадування про практику",
@@ -9256,7 +9284,10 @@ export const COPY=Object.freeze({
     "calendar": "Додати до календаря",
     "calendarHelp": "Відкрий завантажений файл і підтвердь імпорт. Змінюй або видаляй подію в календарі.",
     "unconfirmed": "Нагадування не підтверджено.",
-    "later": "Не зараз"
+    "later": "Не зараз",
+    "googleCalendar": "Відкрити Google Календар",
+    "otherCalendar": "Інший календар (.ics)",
+    "googleCalendarHelp": "Перевір повторення та сповіщення в Google Календарі, а потім збережи подію. Змінювати або видаляти її можна там само."
   },
   "es": {
     "label": "Recordatorios de práctica",
@@ -9276,7 +9307,10 @@ export const COPY=Object.freeze({
     "calendar": "Añadir al calendario",
     "calendarHelp": "Abre el archivo descargado y confirma la importación. Edita o elimina el evento en tu calendario.",
     "unconfirmed": "No hay un recordatorio confirmado.",
-    "later": "Ahora no"
+    "later": "Ahora no",
+    "googleCalendar": "Abrir Google Calendar",
+    "otherCalendar": "Otro calendario (.ics)",
+    "googleCalendarHelp": "Comprueba la repetición y las notificaciones en Google Calendar y guarda el evento. Puedes editarlo o eliminarlo allí."
   },
   "pt-br": {
     "label": "Lembretes de prática",
@@ -9296,7 +9330,10 @@ export const COPY=Object.freeze({
     "calendar": "Adicionar ao calendário",
     "calendarHelp": "Abra o arquivo baixado e confirme a importação. Edite ou exclua o evento no seu calendário.",
     "unconfirmed": "Nenhum lembrete confirmado.",
-    "later": "Agora não"
+    "later": "Agora não",
+    "googleCalendar": "Abrir Google Agenda",
+    "otherCalendar": "Outro calendário (.ics)",
+    "googleCalendarHelp": "Confira a repetição e a notificação no Google Agenda e salve o evento. Você pode editá-lo ou excluí-lo por lá."
   },
   "pt-pt": {
     "label": "Lembretes de prática",
@@ -9316,7 +9353,10 @@ export const COPY=Object.freeze({
     "calendar": "Adicionar ao calendário",
     "calendarHelp": "Abre o ficheiro descarregado e confirma a importação. Altera ou elimina o evento no teu calendário.",
     "unconfirmed": "Nenhum lembrete confirmado.",
-    "later": "Agora não"
+    "later": "Agora não",
+    "googleCalendar": "Abrir Google Calendar",
+    "otherCalendar": "Outro calendário (.ics)",
+    "googleCalendarHelp": "Confirma a repetição e a notificação no Google Calendar e guarda o evento. Podes alterá-lo ou eliminá-lo lá."
   },
   "fr": {
     "label": "Rappels de pratique",
@@ -9336,7 +9376,10 @@ export const COPY=Object.freeze({
     "calendar": "Ajouter au calendrier",
     "calendarHelp": "Ouvre le fichier téléchargé et confirme l’importation. Modifie ou supprime cet événement dans ton calendrier.",
     "unconfirmed": "Aucun rappel confirmé.",
-    "later": "Pas maintenant"
+    "later": "Pas maintenant",
+    "googleCalendar": "Ouvrir Google Agenda",
+    "otherCalendar": "Autre agenda (.ics)",
+    "googleCalendarHelp": "Vérifie la répétition et la notification dans Google Agenda, puis enregistre l’événement. Tu peux le modifier ou le supprimer dans l’agenda."
   },
   "id": {
     "label": "Pengingat latihan",
@@ -9356,7 +9399,10 @@ export const COPY=Object.freeze({
     "calendar": "Tambahkan ke kalender",
     "calendarHelp": "Buka berkas yang diunduh dan konfirmasi impor. Ubah atau hapus acara di kalender.",
     "unconfirmed": "Belum ada pengingat yang terkonfirmasi.",
-    "later": "Nanti saja"
+    "later": "Nanti saja",
+    "googleCalendar": "Buka Google Kalender",
+    "otherCalendar": "Kalender lain (.ics)",
+    "googleCalendarHelp": "Periksa pengulangan dan notifikasi di Google Kalender, lalu simpan acara. Ubah atau hapus acara di sana."
   }
 });
 export function resolveCopy(locale){const code=String(locale||'en').toLowerCase();return Object.hasOwn(COPY,code)?code:Object.hasOwn(COPY,code.split('-')[0])?code.split('-')[0]:'en';}
@@ -9374,6 +9420,9 @@ export function mountReminders(win=window,doc=document){
   const make=(tag,attrs={},parent)=>{const e=doc.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(k==='className')e.className=v;else if(k==='text')e.textContent=v;else e.setAttribute(k,v);}if(parent)parent.append(e);return e;};
   const button=(parent,id)=>make('button',{id,type:'button',className:'pw-world-tool pw-reminder-entry'},parent);
   const homeButton=button(home,'pwPracticeReminderHome');
+  const cards=doc.getElementById('pwModeCards');
+  if(cards){cards.after(homeButton);homeButton.classList.add('pw-reminder-home');}
+  homeButton.setAttribute('aria-haspopup','dialog');
   const doneButton=button(done,'pwPracticeReminderDone');doneButton.hidden=true;
   const later=button(done,'pwPracticeReminderLater');later.hidden=true;
   const dialog=make('dialog',{id:'pwPracticeReminderDialog','aria-labelledby':'pwReminderTitle'},doc.body);
@@ -9393,19 +9442,20 @@ export function mountReminders(win=window,doc=document){
   const help=make('p',{className:'pw-reminder-help'},form);help.hidden=native;
   const status=make('p',{role:'status','aria-live':'polite',className:'pw-reminder-status'},form);
   const actions=make('div',{className:'pw-reminder-actions'},form);
-  const close=make('button',{type:'button',className:'pw-world-tool'},actions),submit=make('button',{type:'submit',className:'pw-world-tool'},actions);
+  const close=make('button',{type:'button',className:'pw-world-tool'},actions),submit=make('button',{type:'submit',className:'pw-world-tool',id:'pwReminderSubmit'},actions);
+  const other=native?null:make('button',{type:'submit',className:'pw-world-tool pw-reminder-other',id:'pwReminderOtherCalendar'},form);
   let locale='en',copy=COPY.en,busy=false,opener=null,statusKey='';
   const track=(name)=>{try{win.PW_ANALYTICS?.event?.(name);}catch(_){}};
   const frequency=()=>Object.keys(radios).find(k=>radios[k].input.checked)||'weekly';
   function fields(){dayLabel.hidden=frequency()!=='weekly';timeLabel.hidden=frequency()==='off';time.disabled=frequency()==='off'||busy;day.disabled=frequency()!=='weekly'||busy;}
-  function showStatus(key){statusKey=key;status.textContent=key?copy[key]:'';}
-  function setBusy(value){busy=value;for(const {input} of Object.values(radios))input.disabled=value;submit.disabled=value;close.disabled=value;fields();}
+  function showStatus(key){statusKey=key;status.textContent=key?copy[key]:'';help.hidden=native||key==='calendarHelp';}
+  function setBusy(value){busy=value;for(const {input} of Object.values(radios))input.disabled=value;submit.disabled=value;close.disabled=value;if(other)other.disabled=value;fields();}
   function localize(){
     locale=resolveCopy(win.PW_I18N?.locale||doc.documentElement.lang);
     copy=COPY[locale];homeButton.textContent=doneButton.textContent=copy.label;later.textContent=copy.later;
     heading.textContent=legend.textContent=copy.label;
     for(const [k,r] of Object.entries(radios))r.label.textContent=copy[k];
-    dayText.textContent=copy.day;timeText.textContent=copy.time;close.textContent=copy.close;submit.textContent=native?copy.save:copy.calendar;help.textContent=copy.calendarHelp;
+    dayText.textContent=copy.day;timeText.textContent=copy.time;close.textContent=copy.close;submit.textContent=native?copy.save:copy.googleCalendar;help.textContent=copy.googleCalendarHelp;if(other)other.textContent=copy.otherCalendar;
     const value=day.value||'2';day.replaceChildren();
     const formatter=new Intl.DateTimeFormat(locale,{weekday:'long',timeZone:'UTC'});
     for(const n of [2,3,4,5,6,7,1])make('option',{value:String(n),text:formatter.format(new Date(Date.UTC(2026,0,4+n-1)))},day);
@@ -9427,11 +9477,16 @@ export function mountReminders(win=window,doc=document){
     e.preventDefault();if(busy)return;const p=normalize({frequency:frequency(),weekday:Number(day.value),time:time.value});setBusy(true);
     try{
       if(native){const result=await controller.setPreferences(p,copy);showStatus(result.state==='scheduled'?'scheduled':result.state==='off'?'disabled':'denied');if(result.state==='scheduled'&&result.changed)track('reminder_enabled');if(result.state==='off'&&result.changed)track('reminder_disabled');}
-      else{
+      else if(e.submitter===other){
         const blob=new Blob([calendarICS(p,copy,locale)],{type:'text/calendar;charset=utf-8'}),url=win.URL.createObjectURL(blob);
         const a=make('a',{href:url,download:'peace-practice-reminder.ics'},doc.body);
         try{a.click();const old=load(storage);save(storage,{...old,offered:true});doneButton.hidden=later.hidden=true;track('reminder_calendar_export');}finally{a.remove();win.setTimeout(()=>win.URL.revokeObjectURL(url),60000);}
         showStatus('calendarHelp');
+      }else{
+        // Synchronous user gesture; no calendar OAuth, background request, or saved-event claim.
+        win.open(googleCalendarURL(p,copy,locale),'_blank','noopener,noreferrer');
+        const old=load(storage);save(storage,{...old,offered:true});doneButton.hidden=later.hidden=true;
+        showStatus('');
       }
     }catch(_){showStatus('error');}finally{setBusy(false);}
   });
