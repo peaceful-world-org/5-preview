@@ -3061,7 +3061,7 @@ html[data-pw-progress-product] #home .practice-choice-usage,html[data-pw-progres
 #home #pwV2TrackingPanel #pwV2Export{min-height:44px;border-color:var(--text);border-color:color-mix(in srgb,var(--text) 62%,var(--surface,var(--bg)));margin-block:4px;max-width:100%}
 #home #pwFocusProgressExport:not(:has(> :not([hidden]))){display:none}
 </style>
-</meta><style>#reviewDock{position:fixed;z-index:30000;bottom:0;left:0;right:0;background:#263a30;color:white;padding:7px 9px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font:12px/1.35 system-ui;text-align:center;box-shadow:0 -1px 5px #0002}#reviewDock button{background:#e8f0ea;color:#263a30;border:0;border-radius:20px;padding:7px 12px;font:600 12px system-ui;cursor:pointer}#home{padding-bottom:92px!important}#reviewAccountDialog{max-width:min(360px,calc(100% - 32px));border:1px solid var(--line);border-radius:16px;background:var(--surface,var(--bg));color:var(--ink);padding:20px;font:inherit}#reviewAccountDialog button{margin-top:12px;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:20px;color:var(--ink);background:var(--bg)}</style><style id="pwReminderPreviewCss">#pwPracticeReminderDialog{box-sizing:border-box;width:min(92vw,400px);max-height:85dvh;overflow:auto;background:var(--bg,#f9f8f4);color:var(--ink,#222);border:1px solid var(--line,#aaa);border-radius:16px;padding:20px;text-align:left}
+</meta><style>#reviewDock{position:fixed;z-index:30000;bottom:0;left:0;right:0;background:#263a30;color:white;padding:7px 9px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font:12px/1.35 system-ui;text-align:center;box-shadow:0 -1px 5px #0002}#reviewDock button{background:#e8f0ea;color:#263a30;border:0;border-radius:20px;padding:7px 12px;font:600 12px system-ui;cursor:pointer}#home{padding-bottom:92px!important;scroll-padding-bottom:var(--review-dock-height,92px)}#home .home-stack--cards{padding-bottom:calc(var(--review-dock-height,92px) + 24px)!important}#reviewAccountDialog{max-width:min(360px,calc(100% - 32px));border:1px solid var(--line);border-radius:16px;background:var(--surface,var(--bg));color:var(--ink);padding:20px;font:inherit}#reviewAccountDialog button{margin-top:12px;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:20px;color:var(--ink);background:var(--bg)}</style><style id="pwReminderPreviewCss">#pwPracticeReminderDialog{box-sizing:border-box;width:min(92vw,400px);max-height:85dvh;overflow:auto;background:var(--bg,#f9f8f4);color:var(--ink,#222);border:1px solid var(--line,#aaa);border-radius:16px;padding:20px;text-align:left}
 #pwPracticeReminderDialog::backdrop{background:rgba(0,0,0,.4)}
 #pwPracticeReminderDialog h2{margin:0 0 16px;font-size:1.15rem;font-weight:600}
 #pwPracticeReminderDialog fieldset{border:0;padding:0;margin:0 0 12px;min-width:0}
@@ -3163,23 +3163,8 @@ html:not([data-pw-r3-home-locale="ready"]) #home #pwPracticeReminderHome{visibil
 #home #pwWorldExpertLink:focus-visible{outline:2px solid var(--text);outline-offset:3px}
 @media(min-width:700px){#home #pwWorldExpertLink{flex:0 1 245px;max-width:36%}}
 @media(max-width:699px){#home #pwWorldExpertLink{width:100%;max-width:100%;margin-top:12px}}
-html[data-pw-web-vnext] #home #pwWorldPreview{
- width:100%;margin:24px auto 0;padding:17px 0 0;
- border:0;border-top:1px solid var(--line);border-radius:0;
- background:transparent;color:var(--muted);box-shadow:none;
-}
-html[data-pw-web-vnext] #home #pwWorldTitle{
- font-size:.96rem;font-weight:600;line-height:1.4;letter-spacing:normal;color:var(--muted,var(--text));
-}
-html[data-pw-web-vnext] #home #pwWorldDescription{
- color:var(--muted,var(--text));font-size:.82rem;line-height:1.55;margin-top:6px;
-}
-html[data-pw-web-vnext] #home #pwWorldThemeChips{
- color:var(--muted,var(--text));font-size:.77rem;margin:10px 0;
-}
-html[data-pw-web-vnext] #home #pwWorldOpen{
- border-color:var(--line);color:var(--muted,var(--text));font-size:.83rem;font-weight:600;
-}
+/* Preserve the complete original roadmap card, typography and disclosure.
+   Hierarchy is established by its position below collaboration, not by shrinking it. */
 </style>
 </head>
 <body>
@@ -9242,7 +9227,7 @@ var i18nText = (key, fallback, vars) =>
   syncPilotCopy();
 })();
 </script>
-<aside aria-label="Режим просмотра" id="reviewDock"><span>Предпросмотр #252 + #254 · иерархия v3 · тестовые данные</span><button id="reviewSwitch" type="button">Показать аккаунт</button></aside><dialog id="reviewAccountDialog"><h3>Тестовый аккаунт</h3><p>Реальный вход, удаление аккаунта и облачная синхронизация отключены в этом автономном просмотре.</p><button id="reviewClose">Закрыть</button></dialog><script>(()=>{const toggle=document.getElementById('reviewSwitch');function update(){toggle.textContent=PW_DEMO_STATE().signedIn?'Показать гостя':'Показать аккаунт';}toggle.onclick=async()=>{if(!document.getElementById('home').classList.contains('active'))return;await PW_DEMO_SET_ACCOUNT(!PW_DEMO_STATE().signedIn);update();};document.addEventListener('pw:v2-account-state',update);document.getElementById('reviewClose').onclick=()=>document.getElementById('reviewAccountDialog').close();document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&!a.href.startsWith('blob:')){e.preventDefault();if(!a.closest('#pwFocusAccountEntry')&&!a.closest('#pwV2AccountPanel')){document.getElementById('reviewAccountDialog').showModal();}}},true);document.addEventListener('submit',e=>e.preventDefault(),true);for(const id of ['pwWebAiHome','pwWebAiDone']){const el=document.getElementById(id);if(el){const b=document.createElement('button');b.type='button';b.className='pw-world-tool';b.textContent='Спросить AI';b.onclick=()=>document.getElementById('reviewAccountDialog').showModal();el.append(b);}}})();</script><script type="module" id="pwReminderPreviewModule">
+<aside aria-label="Режим просмотра" id="reviewDock"><span>Предпросмотр #252 + #254 · иерархия v4 · тестовые данные</span><button id="reviewSwitch" type="button">Показать аккаунт</button></aside><dialog id="reviewAccountDialog"><h3>Тестовый аккаунт</h3><p>Реальный вход, удаление аккаунта и облачная синхронизация отключены в этом автономном просмотре.</p><button id="reviewClose">Закрыть</button></dialog><script>(()=>{const toggle=document.getElementById('reviewSwitch');const dock=document.getElementById('reviewDock');const measureDock=()=>document.documentElement.style.setProperty('--review-dock-height',Math.ceil(dock.getBoundingClientRect().height)+'px');measureDock();if(typeof ResizeObserver==='function')new ResizeObserver(measureDock).observe(dock);else window.addEventListener('resize',measureDock);function update(){toggle.textContent=PW_DEMO_STATE().signedIn?'Показать гостя':'Показать аккаунт';}toggle.onclick=async()=>{if(!document.getElementById('home').classList.contains('active'))return;await PW_DEMO_SET_ACCOUNT(!PW_DEMO_STATE().signedIn);update();};document.addEventListener('pw:v2-account-state',update);document.getElementById('reviewClose').onclick=()=>document.getElementById('reviewAccountDialog').close();document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&!a.href.startsWith('blob:')){e.preventDefault();if(!a.closest('#pwFocusAccountEntry')&&!a.closest('#pwV2AccountPanel')){document.getElementById('reviewAccountDialog').showModal();}}},true);document.addEventListener('submit',e=>e.preventDefault(),true);for(const id of ['pwWebAiHome','pwWebAiDone']){const el=document.getElementById(id);if(el){const b=document.createElement('button');b.type='button';b.className='pw-world-tool';b.textContent='Спросить AI';b.onclick=()=>document.getElementById('reviewAccountDialog').showModal();el.append(b);}}})();</script><script type="module" id="pwReminderPreviewModule">
 export const REMINDER_ID=52741, STORAGE_KEY="pw-practice-reminder-v1", CHANNEL="peace-practice-reminder";
 export function normalize(v){
  v=v&&typeof v==="object"?v:{};
