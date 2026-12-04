@@ -3165,6 +3165,46 @@ html:not([data-pw-r3-home-locale="ready"]) #home #pwPracticeReminderHome{visibil
 @media(max-width:699px){#home #pwWorldExpertLink{width:100%;max-width:100%;margin-top:12px}}
 /* Preserve the complete original roadmap card, typography and disclosure.
    Hierarchy is established by its position below collaboration, not by shrinking it. */
+/* Owner polish v5: secondary Home actions and balanced desktop skill columns.
+   Icons are local, decorative CSS masks; all existing controls and labels remain intact. */
+#home #pwMyProgress > summary > [data-progress-copy="My progress"]{
+ display:flex;align-items:center;gap:10px;min-width:0;overflow-wrap:anywhere;
+ --pw-home-action-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%204v16h16M8%2016v-4m5%204V8m5%208V5%22%2F%3E%3C%2Fsvg%3E");
+}
+#home #pwWorldTools > #pwWebAiHome{display:grid;min-width:0;align-items:stretch}
+#home #pwWorldTools > #pwWebAiHome:empty{display:none}
+#home #pwWorldTools{align-items:stretch;grid-auto-rows:1fr}
+#home #pwWorldTools .pw-world-tool{
+ display:flex;align-items:center;justify-content:center;gap:8px;
+ width:100%;max-width:none;min-height:44px;margin:0;padding:9px 10px;
+ border:1px solid var(--line);border-radius:14px;background:var(--bg);
+ color:var(--text);font:inherit;font-size:.84rem;font-weight:600;line-height:1.35;
+}
+#home #pwWorldTools .pw-world-tool:hover{background:var(--surface,var(--bg));border-color:var(--muted);color:var(--ink,var(--text))}
+#home #pwWorldTools .pw-world-tool:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+#home #pwWorldTools #pwWebAiHome .pw-world-tool{--pw-home-action-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%2014.5%209.5%2021%2012l-6.5%202.5L12%2021l-2.5-6.5L3%2012l6.5-2.5L12%203ZM20%203v4m-2-2h4%22%2F%3E%3C%2Fsvg%3E")}
+#home #pwWorldSupportHome{--pw-home-action-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20.8%208.6c0%203.8-8.8%209.9-8.8%209.9S3.2%2012.4%203.2%208.6a4.7%204.7%200%200%201%208.8-2.2%204.7%204.7%200%200%201%208.8%202.2Z%22%2F%3E%3C%2Fsvg%3E")}
+#home #pwWorldShareBtn{--pw-home-action-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%225%22%20r%3D%222.6%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2212%22%20r%3D%222.6%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2219%22%20r%3D%222.6%22%2F%3E%3Cpath%20d%3D%22m8.3%2010.7%207.4-4.4m-7.4%207%207.4%204.4%22%2F%3E%3C%2Fsvg%3E")}
+#home #pwWorldTools [data-i18n-link="privacy"]{--pw-home-action-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%2020%206v5c0%205-3.5%208.2-8%2010-4.5-1.8-8-5-8-10V6l8-3Z%22%2F%3E%3Cpath%20d%3D%22m9%2012%202%202%204-4%22%2F%3E%3C%2Fsvg%3E")}
+#home #pwMyProgress > summary > [data-progress-copy="My progress"]::before,
+#home #pwWorldTools .pw-world-tool::before{
+ content:"";display:block;width:18px;height:18px;flex:0 0 18px;background:currentColor;
+ -webkit-mask:var(--pw-home-action-icon) center/contain no-repeat;
+ mask:var(--pw-home-action-icon) center/contain no-repeat;
+}
+@media(min-width:980px){
+ html[data-pw-progress-product][data-pw-focus-layout="scroll"] #home .pilot-group{
+  display:flex;flex-direction:column;min-width:0;
+ }
+ html[data-pw-progress-product][data-pw-focus-layout="scroll"] #home .pilot-group-title{flex:0 0 auto}
+ html[data-pw-progress-product][data-pw-focus-layout="scroll"] #home .pilot-list{
+  flex:1 1 auto;grid-auto-rows:minmax(min-content,1fr);align-content:stretch;
+ }
+}
+@media(max-width:359px){
+ #home #pwWorldTools .pw-world-tool{gap:6px;padding-inline:6px;font-size:.8rem}
+ #home #pwMyProgress > summary > [data-progress-copy="My progress"]{gap:7px}
+}
 </style>
 </head>
 <body>
@@ -9227,7 +9267,7 @@ var i18nText = (key, fallback, vars) =>
   syncPilotCopy();
 })();
 </script>
-<aside aria-label="Режим просмотра" id="reviewDock"><span>Предпросмотр #252 + #254 · иерархия v4 · тестовые данные</span><button id="reviewSwitch" type="button">Показать аккаунт</button></aside><dialog id="reviewAccountDialog"><h3>Тестовый аккаунт</h3><p>Реальный вход, удаление аккаунта и облачная синхронизация отключены в этом автономном просмотре.</p><button id="reviewClose">Закрыть</button></dialog><script>(()=>{const toggle=document.getElementById('reviewSwitch');const dock=document.getElementById('reviewDock');const measureDock=()=>document.documentElement.style.setProperty('--review-dock-height',Math.ceil(dock.getBoundingClientRect().height)+'px');measureDock();if(typeof ResizeObserver==='function')new ResizeObserver(measureDock).observe(dock);else window.addEventListener('resize',measureDock);function update(){toggle.textContent=PW_DEMO_STATE().signedIn?'Показать гостя':'Показать аккаунт';}toggle.onclick=async()=>{if(!document.getElementById('home').classList.contains('active'))return;await PW_DEMO_SET_ACCOUNT(!PW_DEMO_STATE().signedIn);update();};document.addEventListener('pw:v2-account-state',update);document.getElementById('reviewClose').onclick=()=>document.getElementById('reviewAccountDialog').close();document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&!a.href.startsWith('blob:')){e.preventDefault();if(!a.closest('#pwFocusAccountEntry')&&!a.closest('#pwV2AccountPanel')){document.getElementById('reviewAccountDialog').showModal();}}},true);document.addEventListener('submit',e=>e.preventDefault(),true);for(const id of ['pwWebAiHome','pwWebAiDone']){const el=document.getElementById(id);if(el){const b=document.createElement('button');b.type='button';b.className='pw-world-tool';b.textContent='Спросить AI';b.onclick=()=>document.getElementById('reviewAccountDialog').showModal();el.append(b);}}})();</script><script type="module" id="pwReminderPreviewModule">
+<aside aria-label="Режим просмотра" id="reviewDock"><span>Предпросмотр #252 + #254 · иерархия v5 · тестовые данные</span><button id="reviewSwitch" type="button">Показать аккаунт</button></aside><dialog id="reviewAccountDialog"><h3>Тестовый аккаунт</h3><p>Реальный вход, удаление аккаунта и облачная синхронизация отключены в этом автономном просмотре.</p><button id="reviewClose">Закрыть</button></dialog><script>(()=>{const toggle=document.getElementById('reviewSwitch');const dock=document.getElementById('reviewDock');const measureDock=()=>document.documentElement.style.setProperty('--review-dock-height',Math.ceil(dock.getBoundingClientRect().height)+'px');measureDock();if(typeof ResizeObserver==='function')new ResizeObserver(measureDock).observe(dock);else window.addEventListener('resize',measureDock);function update(){toggle.textContent=PW_DEMO_STATE().signedIn?'Показать гостя':'Показать аккаунт';}toggle.onclick=async()=>{if(!document.getElementById('home').classList.contains('active'))return;await PW_DEMO_SET_ACCOUNT(!PW_DEMO_STATE().signedIn);update();};document.addEventListener('pw:v2-account-state',update);document.getElementById('reviewClose').onclick=()=>document.getElementById('reviewAccountDialog').close();document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&!a.href.startsWith('blob:')){e.preventDefault();if(!a.closest('#pwFocusAccountEntry')&&!a.closest('#pwV2AccountPanel')){document.getElementById('reviewAccountDialog').showModal();}}},true);document.addEventListener('submit',e=>e.preventDefault(),true);for(const id of ['pwWebAiHome','pwWebAiDone']){const el=document.getElementById(id);if(el){const b=document.createElement('button');b.type='button';b.className='pw-world-tool';b.textContent='Спросить AI';b.onclick=()=>document.getElementById('reviewAccountDialog').showModal();el.append(b);}}})();</script><script type="module" id="pwReminderPreviewModule">
 export const REMINDER_ID=52741, STORAGE_KEY="pw-practice-reminder-v1", CHANNEL="peace-practice-reminder";
 export function normalize(v){
  v=v&&typeof v==="object"?v:{};
