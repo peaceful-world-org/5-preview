@@ -1,0 +1,5 @@
+# Owner UI preview: UX #252 + reminders #254
+
+Source preview: 26daa8806332453d25632cc6f27237d1dc12d87b/ux252-20261203/index.html, blob 726c32ba8c6febd707379c0e7b8c2df229913213.
+Reminder source: peaceful-world-org/5@72c7f6d6110d39b6d18c347b064c4b99915c45e2. Exact reviewed module/CSS blobs: 6fdc1959de5c78abb01b7a5c896eb5ab915d8ec2, da67077c75a7950035edab91662a8d7403f18d04, e013d29c5c84473e29f7cb3a25df4cdf54822ace, c56b4f239a2c9eca137ff92af95f25ddd0a4d4f8.
+The existing self-contained public preview was copied into a new directory. Its inline CSP, disabled network, in-memory test account/storage and no-service-worker behavior are preserved. The three reminder modules are combined into one inline ES module (only the two intra-module imports are removed), CSS inlined, and the preview label updated. No other UI/content changes. This is not a production-equivalent consent/account/installation/analytics or native test; real calendar export works through a user-initiated download, and importing it will create a real calendar event pointing at the practice site. The preview resets test data on reload. Existing previews and production remain unchanged.
