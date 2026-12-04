@@ -3124,6 +3124,62 @@ html[data-pw-progress-product] #home .practice-choice-usage,html[data-pw-progres
 }
 #pwPracticeReminderDialog:has(#pwReminderOtherCalendar) .pw-reminder-actions button:focus-visible{outline:2px solid var(--ink,var(--text));outline-offset:3px}
 #pwPracticeReminderDialog:has(#pwReminderOtherCalendar) .pw-reminder-help{margin:12px 0 16px;color:var(--ink,var(--text))}
+
+/* Owner hierarchy v3. Personal actions share the Progress rail.
+   Keep the already-approved Calendar dialog unchanged. */
+#home #pwPracticeReminderHome{
+ align-self:stretch;width:100%;max-width:none;min-width:0;min-height:48px;
+ margin:8px 0 0;padding:12px 15px;gap:10px;border-radius:18px;
+ border:1px solid var(--line);background:var(--bg);color:var(--text);
+ justify-content:flex-start;text-align:start;font:inherit;font-size:.92rem;
+ font-weight:650;line-height:1.35;overflow-wrap:anywhere;white-space:normal;
+}
+#home #pwPracticeReminderHome::after{
+ content:"";display:block;width:.5em;height:.5em;flex:none;
+ margin-inline-start:auto;border:solid currentColor;border-width:2px 2px 0 0;
+ transform:rotate(45deg);color:var(--muted,var(--text));
+}
+#home #pwPracticeReminderHome:hover{background:var(--surface,var(--bg));border-color:var(--text)}
+html:not([data-pw-r3-home-locale="ready"]) #home #pwPracticeReminderHome{visibility:hidden}
+
+/* A concrete invitation gets the visual emphasis; the long-term vision is
+   editorial footer material, not another practice card. */
+#home #pwWorldExpertInvite{
+ margin:18px auto 0;padding:clamp(16px,3vw,22px);
+ border:1px solid var(--line);
+ border-color:color-mix(in srgb,var(--accent-text,var(--text)) 28%,var(--line));
+ border-radius:18px;background:var(--surface,var(--bg));
+}
+#home #pwWorldExpertInvite h2{color:var(--ink,var(--text));font-size:1.02rem;font-weight:700}
+#home #pwWorldExpertInvite p{margin:8px 0 0;color:var(--muted);font-size:.85rem;line-height:1.55}
+#home #pwWorldExpertLink{
+ display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;
+ min-height:44px;padding:10px 15px;border:1px solid var(--text);
+ border-radius:999px;background:var(--text);color:var(--bg);
+ text-decoration:none;text-align:center;line-height:1.35;overflow-wrap:anywhere;
+ font:inherit;font-size:.83rem;font-weight:650;white-space:normal;
+}
+#home #pwWorldExpertLink:hover{text-decoration:underline;text-underline-offset:3px}
+#home #pwWorldExpertLink:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+@media(min-width:700px){#home #pwWorldExpertLink{flex:0 1 245px;max-width:36%}}
+@media(max-width:699px){#home #pwWorldExpertLink{width:100%;max-width:100%;margin-top:12px}}
+html[data-pw-web-vnext] #home #pwWorldPreview{
+ width:100%;margin:24px auto 0;padding:17px 0 0;
+ border:0;border-top:1px solid var(--line);border-radius:0;
+ background:transparent;color:var(--muted);box-shadow:none;
+}
+html[data-pw-web-vnext] #home #pwWorldTitle{
+ font-size:.96rem;font-weight:600;line-height:1.4;letter-spacing:normal;color:var(--muted,var(--text));
+}
+html[data-pw-web-vnext] #home #pwWorldDescription{
+ color:var(--muted,var(--text));font-size:.82rem;line-height:1.55;margin-top:6px;
+}
+html[data-pw-web-vnext] #home #pwWorldThemeChips{
+ color:var(--muted,var(--text));font-size:.77rem;margin:10px 0;
+}
+html[data-pw-web-vnext] #home #pwWorldOpen{
+ border-color:var(--line);color:var(--muted,var(--text));font-size:.83rem;font-weight:600;
+}
 </style>
 </head>
 <body>
@@ -3200,36 +3256,6 @@ html[data-pw-progress-product] #home .practice-choice-usage,html[data-pw-progres
 <div class="pilot-groups" id="pilotGroups"></div>
 </section>
 <div class="pw-intro-preference-tools" hidden="" id="pwIntroPreferenceTools"><button id="pwIntroReset" type="button">Снова показывать вводные</button></div>
-<section aria-labelledby="pwWorldTitle" class="pw-world-section" id="pwWorldPreview">
-<h2 class="pw-world-title" id="pwWorldTitle">Маленькая практика. Большой горизонт.</h2>
-<p class="pw-world-description" id="pwWorldDescription">A library of skills for everyday peace is taking shape.</p>
-<ul aria-label="Направления развития" class="pw-world-tracks" id="pwWorldThemeChips"></ul>
-<button aria-controls="pwWorldDetails" aria-expanded="false" class="pw-world-open" id="pwWorldOpen" type="button">
-<span id="pwWorldOpenText">Карта развития</span><span aria-hidden="true" class="pw-world-chevron"></span>
-</button>
-<div class="pw-world-details" hidden="" id="pwWorldDetails">
-<section aria-labelledby="pwWorldCurriculumTitle" class="pw-world-atlas-section">
-<div class="pw-world-section-line"><h3 id="pwWorldCurriculumTitle">Practice atlas</h3><span id="pwWorldCurriculumCount">30 ideas</span></div>
-<p class="pw-world-note" id="pwWorldCurriculumNote">Ideas only. Not courses or promised releases.</p>
-<div class="pw-world-atlas-list" id="pwWorldCurriculumList"></div>
-</section>
-<section aria-labelledby="pwWorldLanguagesTitle" class="pw-world-atlas-section">
-<div class="pw-world-section-line"><h3 id="pwWorldLanguagesTitle">Languages for «5»</h3><span id="pwWorldLanguagesCount">7 languages · 8 variants</span></div>
-<p class="pw-world-note" id="pwWorldLanguagesNote">This preview has 7 languages (8 variants). The other language candidates are ideas for future translations, not ready app versions or confirmed releases.</p>
-<div class="pw-world-languages-live" id="pwWorldLiveLocales"></div>
-<details class="pw-world-candidate-details" id="pwWorldCandidateDisclosure">
-<summary id="pwWorldCandidateSummary">Explore 46 possible language variants</summary>
-<div class="pw-world-candidate-list" id="pwWorldCandidateList"></div>
-</details>
-</section>
-<section aria-labelledby="pwWorldTraditionTitle" class="pw-world-atlas-section pw-world-tradition" id="pwWorldTradition">
-<div class="pw-world-section-line"><h3 id="pwWorldTraditionTitle">Practices and spiritual traditions</h3><span id="pwWorldTraditionStatus">Long-term plan</span></div>
-<p class="pw-world-note" id="pwWorldTraditionLead">The secular practice remains the universal foundation. Tradition-informed forms are a future direction, not available exercises.</p>
-<p class="pw-world-tradition-detail" id="pwWorldTraditionDetail">We hope to work with teachers and practitioners from different traditions. These are future plans.</p>
-<a class="pw-world-expert-in-atlas" href="mailto:hello@peaceful-world.org" id="pwWorldExpertInAtlas">Suggest a correction or collaboration</a>
-</section>
-</div>
-</section>
 <div class="pw-world-home-tools">
 <nav aria-label="Help, support, sharing and privacy" class="pw-world-tools" id="pwWorldTools">
 <span id="pwWebAiHome"></span>
@@ -3266,6 +3292,36 @@ html[data-pw-progress-product] #home .practice-choice-usage,html[data-pw-progres
 </div>
 </details>
 <p class="home-privacy-row"><a class="home-privacy-link" data-i18n="home.privacy" data-i18n-link="privacy" href="privacy.html" rel="noopener noreferrer" target="_blank">Конфиденциальность</a></p>
+<section aria-labelledby="pwWorldTitle" class="pw-world-section" id="pwWorldPreview">
+<h2 class="pw-world-title" id="pwWorldTitle">Маленькая практика. Большой горизонт.</h2>
+<p class="pw-world-description" id="pwWorldDescription">A library of skills for everyday peace is taking shape.</p>
+<ul aria-label="Направления развития" class="pw-world-tracks" id="pwWorldThemeChips"></ul>
+<button aria-controls="pwWorldDetails" aria-expanded="false" class="pw-world-open" id="pwWorldOpen" type="button">
+<span id="pwWorldOpenText">Карта развития</span><span aria-hidden="true" class="pw-world-chevron"></span>
+</button>
+<div class="pw-world-details" hidden="" id="pwWorldDetails">
+<section aria-labelledby="pwWorldCurriculumTitle" class="pw-world-atlas-section">
+<div class="pw-world-section-line"><h3 id="pwWorldCurriculumTitle">Practice atlas</h3><span id="pwWorldCurriculumCount">30 ideas</span></div>
+<p class="pw-world-note" id="pwWorldCurriculumNote">Ideas only. Not courses or promised releases.</p>
+<div class="pw-world-atlas-list" id="pwWorldCurriculumList"></div>
+</section>
+<section aria-labelledby="pwWorldLanguagesTitle" class="pw-world-atlas-section">
+<div class="pw-world-section-line"><h3 id="pwWorldLanguagesTitle">Languages for «5»</h3><span id="pwWorldLanguagesCount">7 languages · 8 variants</span></div>
+<p class="pw-world-note" id="pwWorldLanguagesNote">This preview has 7 languages (8 variants). The other language candidates are ideas for future translations, not ready app versions or confirmed releases.</p>
+<div class="pw-world-languages-live" id="pwWorldLiveLocales"></div>
+<details class="pw-world-candidate-details" id="pwWorldCandidateDisclosure">
+<summary id="pwWorldCandidateSummary">Explore 46 possible language variants</summary>
+<div class="pw-world-candidate-list" id="pwWorldCandidateList"></div>
+</details>
+</section>
+<section aria-labelledby="pwWorldTraditionTitle" class="pw-world-atlas-section pw-world-tradition" id="pwWorldTradition">
+<div class="pw-world-section-line"><h3 id="pwWorldTraditionTitle">Practices and spiritual traditions</h3><span id="pwWorldTraditionStatus">Long-term plan</span></div>
+<p class="pw-world-note" id="pwWorldTraditionLead">The secular practice remains the universal foundation. Tradition-informed forms are a future direction, not available exercises.</p>
+<p class="pw-world-tradition-detail" id="pwWorldTraditionDetail">We hope to work with teachers and practitioners from different traditions. These are future plans.</p>
+<a class="pw-world-expert-in-atlas" href="mailto:hello@peaceful-world.org" id="pwWorldExpertInAtlas">Suggest a correction or collaboration</a>
+</section>
+</div>
+</section>
 </div>
 </section>
 <section class="screen practice-screen" id="practice">
@@ -3914,12 +3970,13 @@ async function mountAccountPanel({ ledger, refresh, canSwitch, settle, show, can
         if (ready && !s.transitioning) {
             const guest = !s.signedIn && !s.unavailable && !s.deletionPending && !s.pendingEmail;
             const choice = el('pwModeChoose'), progress = el('pwMyProgress');
+            const personalEnd = el('pwPracticeReminderHome') || progress;
             if (guest) {
                 if (entry.nextElementSibling !== choice)
                     choice.before(entry);
             }
-            else if (progress && entry.previousElementSibling !== progress) {
-                progress.after(entry);
+            else if (personalEnd && entry.previousElementSibling !== personalEnd) {
+                personalEnd.after(entry);
             }
         }
         // The Web login is the single stable account route; an ordinary guest
@@ -4133,7 +4190,7 @@ function mountFocusHomeLayout({ root, account, controls, doc = document }) {
         throw Error('Missing Focus Home layout target');
     // The actual catalog (including all Focus groups and the existing intro
     // preference tool) stays together above progress. Keep the same DOM nodes.
-    document.getElementById('pwWorldTools').parentElement.before(root);
+    (document.getElementById('pwPracticeReminderHome') || document.getElementById('pwWorldTools').parentElement).before(root);
     const exportBox = doc.createElement('div');
     exportBox.id = 'pwFocusProgressExport';
     exportBox.hidden = false;
@@ -4153,9 +4210,10 @@ function mountFocusHomeLayout({ root, account, controls, doc = document }) {
         if (state?.transitioning)
             return;
         const verified = state?.signedIn === true && !state.unavailable && !state.deletionPending;
+        const personalEnd = doc.getElementById('pwPracticeReminderHome') || root;
         if (verified) {
-            if (entry.previousElementSibling !== root)
-                root.after(entry);
+            if (entry.previousElementSibling !== personalEnd)
+                personalEnd.after(entry);
             if (account.parentNode === controls) {
                 account.open = false;
                 account.classList.add('pw-my-progress', 'pw-focus-account-details');
@@ -4168,8 +4226,8 @@ function mountFocusHomeLayout({ root, account, controls, doc = document }) {
                 if (entry.nextElementSibling !== choose)
                     choose.before(entry);
             }
-            else if (entry.previousElementSibling !== root)
-                root.after(entry);
+            else if (entry.previousElementSibling !== personalEnd)
+                personalEnd.after(entry);
             if (account.parentNode !== controls) {
                 account.open = false;
                 account.classList.remove('pw-my-progress', 'pw-focus-account-details');
@@ -4203,7 +4261,7 @@ function mountMyProgress({ getSnapshot, getAccount, getPreferences }) {
     const adopt = document.getElementById('pwV2AdoptLegacy');
     if (!cards || !account || !settings || !adopt)
         throw Error('Missing progress interface');
-    document.getElementById('pwWorldTools').parentElement.before(root);
+    (document.getElementById('pwPracticeReminderHome') || document.getElementById('pwWorldTools').parentElement).before(root);
     for (const panel of [account, settings])
         panel.removeAttribute('style');
     controls.append(adopt, settings, account);
@@ -9184,7 +9242,7 @@ var i18nText = (key, fallback, vars) =>
   syncPilotCopy();
 })();
 </script>
-<aside aria-label="Режим просмотра" id="reviewDock"><span>Предпросмотр #252 + #254 · календарь v2 · тестовые данные</span><button id="reviewSwitch" type="button">Показать аккаунт</button></aside><dialog id="reviewAccountDialog"><h3>Тестовый аккаунт</h3><p>Реальный вход, удаление аккаунта и облачная синхронизация отключены в этом автономном просмотре.</p><button id="reviewClose">Закрыть</button></dialog><script>(()=>{const toggle=document.getElementById('reviewSwitch');function update(){toggle.textContent=PW_DEMO_STATE().signedIn?'Показать гостя':'Показать аккаунт';}toggle.onclick=async()=>{if(!document.getElementById('home').classList.contains('active'))return;await PW_DEMO_SET_ACCOUNT(!PW_DEMO_STATE().signedIn);update();};document.addEventListener('pw:v2-account-state',update);document.getElementById('reviewClose').onclick=()=>document.getElementById('reviewAccountDialog').close();document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&!a.href.startsWith('blob:')){e.preventDefault();if(!a.closest('#pwFocusAccountEntry')&&!a.closest('#pwV2AccountPanel')){document.getElementById('reviewAccountDialog').showModal();}}},true);document.addEventListener('submit',e=>e.preventDefault(),true);for(const id of ['pwWebAiHome','pwWebAiDone']){const el=document.getElementById(id);if(el){const b=document.createElement('button');b.type='button';b.className='pw-world-tool';b.textContent='Спросить AI';b.onclick=()=>document.getElementById('reviewAccountDialog').showModal();el.append(b);}}})();</script><script type="module" id="pwReminderPreviewModule">
+<aside aria-label="Режим просмотра" id="reviewDock"><span>Предпросмотр #252 + #254 · иерархия v3 · тестовые данные</span><button id="reviewSwitch" type="button">Показать аккаунт</button></aside><dialog id="reviewAccountDialog"><h3>Тестовый аккаунт</h3><p>Реальный вход, удаление аккаунта и облачная синхронизация отключены в этом автономном просмотре.</p><button id="reviewClose">Закрыть</button></dialog><script>(()=>{const toggle=document.getElementById('reviewSwitch');function update(){toggle.textContent=PW_DEMO_STATE().signedIn?'Показать гостя':'Показать аккаунт';}toggle.onclick=async()=>{if(!document.getElementById('home').classList.contains('active'))return;await PW_DEMO_SET_ACCOUNT(!PW_DEMO_STATE().signedIn);update();};document.addEventListener('pw:v2-account-state',update);document.getElementById('reviewClose').onclick=()=>document.getElementById('reviewAccountDialog').close();document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&!a.href.startsWith('blob:')){e.preventDefault();if(!a.closest('#pwFocusAccountEntry')&&!a.closest('#pwV2AccountPanel')){document.getElementById('reviewAccountDialog').showModal();}}},true);document.addEventListener('submit',e=>e.preventDefault(),true);for(const id of ['pwWebAiHome','pwWebAiDone']){const el=document.getElementById(id);if(el){const b=document.createElement('button');b.type='button';b.className='pw-world-tool';b.textContent='Спросить AI';b.onclick=()=>document.getElementById('reviewAccountDialog').showModal();el.append(b);}}})();</script><script type="module" id="pwReminderPreviewModule">
 export const REMINDER_ID=52741, STORAGE_KEY="pw-practice-reminder-v1", CHANNEL="peace-practice-reminder";
 export function normalize(v){
  v=v&&typeof v==="object"?v:{};
@@ -9461,8 +9519,9 @@ export function mountReminders(win=window,doc=document){
   const make=(tag,attrs={},parent)=>{const e=doc.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(k==='className')e.className=v;else if(k==='text')e.textContent=v;else e.setAttribute(k,v);}if(parent)parent.append(e);return e;};
   const button=(parent,id)=>make('button',{id,type:'button',className:'pw-world-tool pw-reminder-entry'},parent);
   const homeButton=button(home,'pwPracticeReminderHome');
-  const cards=doc.getElementById('pwModeCards');
-  if(cards){cards.after(homeButton);homeButton.classList.add('pw-reminder-home');}
+  const progress=doc.getElementById('pwMyProgress');
+  if(progress)progress.after(homeButton);else home.parentElement.before(homeButton);
+  homeButton.classList.add('pw-reminder-home');
   homeButton.setAttribute('aria-haspopup','dialog');
   const doneButton=button(done,'pwPracticeReminderDone');doneButton.hidden=true;
   const later=button(done,'pwPracticeReminderLater');later.hidden=true;
