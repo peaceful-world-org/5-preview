@@ -3321,6 +3321,13 @@ html[data-pw-theme="dark"] #pwR3AdsConsent .pw-consent-policy a{color:#E5D4AC}
 
 #home #pwWorldTools > #pwR3AdsSettings{--pw-home-action-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%206h16M4%2012h16M4%2018h16M8%204v4m8%202v4m-6%202v4%22%2F%3E%3C%2Fsvg%3E")}
 #home #pwWorldTools:has(> .pw-ai-guide-trigger:not([hidden]),> #pwWebAiHome .pw-world-tool:not([hidden])) > #pwR3AdsSettings{grid-column:1/-1}
+
+/* First-visit card: preserve the original artwork, two buttons and compact copy. */
+#pwR3AdsConsent[data-pw-view="summary"] .pw-consent-copyhead{padding-inline-end:0;align-items:flex-start;margin-bottom:0}
+#pwR3AdsConsent[data-pw-view="summary"] #pwR3AdsTitle{margin:0 0 6px}
+#pwR3AdsConsent #pwR3AdsDescription[hidden],#pwR3AdsConsent #pwR3AdsOptions[hidden],#pwR3AdsConsent #pwR3AdsClose[hidden],#pwR3AdsConsent #pwR3AdsPolicy[hidden]{display:none!important}
+#pwR3AdsConsent #pwR3AdsConfigure{display:block;min-height:44px;margin:3px auto -4px;padding:8px 12px;appearance:none;border:0;background:transparent;color:inherit;font:inherit;font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#pwR3AdsConsent #pwR3AdsConfigure:hover{background:#8881;border-radius:10px}
 </style>
 </head>
 <body>
@@ -9782,22 +9789,21 @@ document.addEventListener('pw:locale-changed',sync);window.addEventListener('pag
     <button id="pwR3AdsClose" type="button" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="pw-consent-copyhead">
       <span class="pw-consent-cookie" aria-hidden="true"><img src="data:image/webp;base64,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" alt="" width="52" height="52" decoding="async"></span>
-      <div class="pw-consent-copy"><h2 id="pwR3AdsTitle" tabindex="-1">Analytics settings</h2></div>
+      <div class="pw-consent-copy"><h2 id="pwR3AdsTitle" tabindex="-1">Analytics settings</h2><p id="pwR3AdsDescription" hidden><span id="pwR3AdsSummaryCopy"></span> <a id="pwR3AdsSummaryMore" href="#"></a>.</p></div>
     </div>
-    <div class="pw-consent-options">
+    <div id="pwR3AdsOptions" class="pw-consent-options" hidden>
       <label class="pw-consent-option"><input id="pwR3Analytics" type="checkbox" aria-describedby="pwR3AnalyticsDetails"><span class="pw-consent-option-copy"><strong id="pwR3AnalyticsLabel"></strong><span id="pwR3AnalyticsDetails" class="pw-consent-detail"></span></span></label>
       <label class="pw-consent-option"><input id="pwR3AdsMeasurement" type="checkbox" disabled aria-describedby="pwR3AdsDetails pwR3AdsDependency"><span class="pw-consent-option-copy"><strong id="pwR3AdsMeasurementLabel"></strong><span id="pwR3AdsDetails" class="pw-consent-detail"></span><span id="pwR3AdsDependency" class="pw-consent-dependency"></span></span></label>
     </div>
-    <p class="pw-consent-policy"><a id="pwR3AdsMore" href="#"></a></p>
+    <p id="pwR3AdsPolicy" class="pw-consent-policy" hidden><a id="pwR3AdsMore" href="#"></a></p>
     <div id="pwR3AdsActions"><button id="pwR3AdsRefuse" type="button" data-action="necessary"></button><button id="pwR3AdsSave" type="button" data-action="accept"></button></div>
+    <button id="pwR3AdsConfigure" type="button" aria-controls="pwR3AdsOptions" aria-expanded="false"></button>
   </section>
 </aside>
-<script id="pwAnalyticsPreviewOnly">(()=>{
-const copy={"ru":{"short":["Поддержать","Данные","Аналитика","Измерение рекламы","Сначала разреши аналитику.","Закрыть"],"ads":"Необязательно: разрешить Google измерять, привела ли реклама к завершённой практике. Без рекламных cookie и персонализации. Чтобы отозвать согласие, сними отметку и сохрани настройки аналитики.","settings":"Настройки аналитики","save":"Сохранить выбор","refuse":"Только необходимые"},"en":{"short":["Support","Privacy","Analytics","Ad measurement","Enable analytics first.","Close"],"ads":"Optional: allow Google to measure whether an ad led to a completed practice. No advertising cookies or personalized ads. To withdraw, uncheck this box and save analytics.","settings":"Analytics settings","save":"Save choices","refuse":"Necessary only"},"uk":{"short":["Підтримати","Дані","Аналітика","Вимірювання реклами","Спочатку дозволь аналітику.","Закрити"],"ads":"Необов’язково: дозволити Google вимірювати, чи привела реклама до завершеної практики. Без рекламних cookie та персоналізації. Щоб відкликати згоду, зніми позначку й збережи налаштування аналітики.","settings":"Налаштування аналітики","save":"Зберегти вибір","refuse":"Лише необхідні"},"es":{"short":["Apoyar","Privacidad","Analítica","Medición de anuncios","Activa primero la analítica.","Cerrar"],"ads":"Opcional: permitir que Google mida si un anuncio llevó a completar una práctica. Sin cookies publicitarias ni anuncios personalizados. Para retirar el consentimiento, desmarca la casilla y guarda la configuración de analítica.","settings":"Configuración de analítica","save":"Guardar opciones","refuse":"Solo lo necesario"},"pt-br":{"short":["Apoiar","Privacidade","Análise","Medição de anúncios","Ative primeiro a análise.","Fechar"],"ads":"Opcional: permitir que o Google meça se um anúncio levou à conclusão de uma prática. Sem cookies publicitários nem anúncios personalizados. Para retirar o consentimento, desmarque a caixa e salve as configurações de análise.","settings":"Configurações de análise","save":"Salvar escolhas","refuse":"Somente necessárias"},"pt-pt":{"short":["Apoiar","Privacidade","Análise","Medição de anúncios","Ativa primeiro a análise.","Fechar"],"ads":"Opcional: permitir que a Google meça se um anúncio levou à conclusão de uma prática. Sem cookies publicitários nem anúncios personalizados. Para retirar o consentimento, desmarca a caixa e guarda as definições de análise.","settings":"Definições de análise","save":"Guardar escolhas","refuse":"Apenas necessárias"},"fr":{"short":["Soutenir","Vie privée","Analyse","Mesure publicitaire","Active d’abord l’analyse.","Fermer"],"ads":"Facultatif : autoriser Google à mesurer si une annonce a conduit à une pratique terminée. Sans cookies publicitaires ni annonces personnalisées. Pour retirer ton consentement, décoche la case et enregistre les réglages d’analyse.","settings":"Paramètres d’analyse","save":"Enregistrer les choix","refuse":"Nécessaires uniquement"},"id":{"short":["Dukung","Privasi","Analitik","Pengukuran iklan","Aktifkan analitik terlebih dahulu.","Tutup"],"ads":"Opsional: izinkan Google mengukur apakah iklan menghasilkan latihan yang selesai. Tanpa cookie iklan atau iklan yang dipersonalisasi. Untuk menarik persetujuan, hapus centang dan simpan pengaturan analitik.","settings":"Pengaturan analitik","save":"Simpan pilihan","refuse":"Hanya yang diperlukan"}};
-// Isolated UX rehearsal: no real consent storage, tag, network or provider.
+<script id="pwAnalyticsPreviewOnly">(function installPreview(window,document,URLSearchParams,copy,compact){
 const $=id=>document.getElementById(id);
 const box=$('pwR3AdsConsent'),settings=$('pwR3AdsSettings'),analytics=$('pwR3Analytics'),ads=$('pwR3AdsMeasurement'),close=$('pwR3AdsClose');
-let saved={analytics:false,ads:false},initial=false,priorFocus=null;
+let saved={analytics:false,ads:false},view='summary',priorFocus=null;
 const locale=()=>window.PW_I18N?.locale||document.documentElement.lang||'en';
 const selected=()=>copy[locale()]||copy.en;
 const text=(key,fallback)=>window.PW_I18N?.pack?.[key]||fallback;
@@ -9807,31 +9813,44 @@ function dependency(){
   $('pwR3AdsDependency').hidden=!ads.disabled;
 }
 function localize(){
-  const p=selected(),t=p.short;
+  const p=selected(),t=p.short,c=compact[locale()]||compact.en;
   settings.textContent=p.settings;
-  $('pwR3AdsTitle').textContent=initial?text('analytics.title',p.settings):p.settings;
+  $('pwR3AdsTitle').textContent=view==='summary'?text('analytics.title',c[0]):p.settings;
+  $('pwR3AdsSummaryCopy').textContent=c[1];
+  $('pwR3AdsSummaryMore').textContent=text('analytics.more',c[5]);
   $('pwR3AnalyticsLabel').textContent=t[2];
   $('pwR3AnalyticsDetails').textContent=text('analytics.body','Google Analytics helps us improve peace education. With your permission, we use analytics cookies.');
   $('pwR3AdsMeasurementLabel').textContent=t[3];
   $('pwR3AdsDetails').textContent=p.ads;
   $('pwR3AdsDependency').textContent=t[4];
-  $('pwR3AdsMore').textContent=text('analytics.more','Learn more');
+  $('pwR3AdsMore').textContent=text('analytics.more',c[5]);
   $('pwR3AdsRefuse').textContent=p.refuse;
-  $('pwR3AdsSave').textContent=p.save;
+  $('pwR3AdsSave').textContent=view==='summary'?c[2]:p.save;
+  $('pwR3AdsConfigure').textContent=view==='summary'?c[3]:c[4];
   close.setAttribute('aria-label',t[5]);
   close.title=t[5];
   dependency();
 }
+function render(next){
+  view=next;
+  box.dataset.pwView=view;
+  $('pwR3AdsDescription').hidden=view!=='summary';
+  $('pwR3AdsOptions').hidden=view!=='settings';
+  $('pwR3AdsPolicy').hidden=view!=='settings';
+  close.hidden=view!=='settings';
+  $('pwR3AdsConfigure').setAttribute('aria-expanded',String(view==='settings'));
+  localize();
+  $('pwR3AdsTitle').focus({preventScroll:true});
+}
 function open(first=false){
   if(!box.hidden)return;
   priorFocus=document.activeElement;
-  initial=first;
   analytics.checked=saved.analytics;ads.checked=saved.analytics&&saved.ads;
-  localize();box.hidden=false;settings.setAttribute('aria-expanded','true');
-  $('pwR3AdsTitle').focus({preventScroll:true});
+  box.hidden=false;settings.setAttribute('aria-expanded','true');
+  render(first?'summary':'settings');
 }
 function hide(){
-  box.hidden=true;settings.setAttribute('aria-expanded','false');initial=false;
+  box.hidden=true;settings.setAttribute('aria-expanded','false');
   if(priorFocus?.isConnected&&priorFocus!==document.body)priorFocus.focus({preventScroll:true});
   priorFocus=null;
 }
@@ -9840,22 +9859,26 @@ function save(granted,measurement){
   hide();
 }
 settings.addEventListener('click',()=>open());
+$('pwR3AdsConfigure').addEventListener('click',()=>{
+  analytics.checked=saved.analytics;ads.checked=saved.analytics&&saved.ads;
+  render(view==='summary'?'settings':'summary');
+});
 analytics.addEventListener('change',dependency);
 close.addEventListener('click',hide);
 $('pwR3AdsRefuse').addEventListener('click',()=>save(false,false));
-$('pwR3AdsSave').addEventListener('click',()=>save(analytics.checked,ads.checked));
-$('pwR3AdsMore').addEventListener('click',e=>{
-  // The actual policy is unchanged. Preview only: never navigate or transmit.
+$('pwR3AdsSave').addEventListener('click',()=>view==='summary'?save(true,true):save(analytics.checked,ads.checked));
+for(const id of ['pwR3AdsMore','pwR3AdsSummaryMore'])$(id).addEventListener('click',e=>{
+  // Existing isolated preview policy handoff: no navigation or transmission.
   e.preventDefault();
   const link=document.querySelector('#pwWorldTools [data-i18n-link="privacy"]');
   if(link)link.focus({preventScroll:true});
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden){e.preventDefault();hide();}});
 document.addEventListener('pw:locale-changed',localize);
-Promise.resolve(window.PW_I18N?.ready).then(()=>{
+return Promise.resolve(window.PW_I18N?.ready).then(()=>{
   localize();
-  if(new URLSearchParams(location.search).get('consent')==='first')open(true);
+  if(new URLSearchParams(window.location.search).get('consent')==='first')open(true);
 },localize);
-})();</script>
+})(window,document,URLSearchParams,{"ru":{"short":["Поддержать","Данные","Аналитика","Измерение рекламы","Сначала разреши аналитику.","Закрыть"],"ads":"Необязательно: разрешить Google измерять, привела ли реклама к завершённой практике. Без рекламных cookie и персонализации. Чтобы отозвать согласие, сними отметку и сохрани настройки аналитики.","settings":"Настройки аналитики","save":"Сохранить выбор","refuse":"Только необходимые"},"en":{"short":["Support","Privacy","Analytics","Ad measurement","Enable analytics first.","Close"],"ads":"Optional: allow Google to measure whether an ad led to a completed practice. No advertising cookies or personalized ads. To withdraw, uncheck this box and save analytics.","settings":"Analytics settings","save":"Save choices","refuse":"Necessary only"},"uk":{"short":["Підтримати","Дані","Аналітика","Вимірювання реклами","Спочатку дозволь аналітику.","Закрити"],"ads":"Необов’язково: дозволити Google вимірювати, чи привела реклама до завершеної практики. Без рекламних cookie та персоналізації. Щоб відкликати згоду, зніми позначку й збережи налаштування аналітики.","settings":"Налаштування аналітики","save":"Зберегти вибір","refuse":"Лише необхідні"},"es":{"short":["Apoyar","Privacidad","Analítica","Medición de anuncios","Activa primero la analítica.","Cerrar"],"ads":"Opcional: permitir que Google mida si un anuncio llevó a completar una práctica. Sin cookies publicitarias ni anuncios personalizados. Para retirar el consentimiento, desmarca la casilla y guarda la configuración de analítica.","settings":"Configuración de analítica","save":"Guardar opciones","refuse":"Solo lo necesario"},"pt-br":{"short":["Apoiar","Privacidade","Análise","Medição de anúncios","Ative primeiro a análise.","Fechar"],"ads":"Opcional: permitir que o Google meça se um anúncio levou à conclusão de uma prática. Sem cookies publicitários nem anúncios personalizados. Para retirar o consentimento, desmarque a caixa e salve as configurações de análise.","settings":"Configurações de análise","save":"Salvar escolhas","refuse":"Somente necessárias"},"pt-pt":{"short":["Apoiar","Privacidade","Análise","Medição de anúncios","Ativa primeiro a análise.","Fechar"],"ads":"Opcional: permitir que a Google meça se um anúncio levou à conclusão de uma prática. Sem cookies publicitários nem anúncios personalizados. Para retirar o consentimento, desmarca a caixa e guarda as definições de análise.","settings":"Definições de análise","save":"Guardar escolhas","refuse":"Apenas necessárias"},"fr":{"short":["Soutenir","Vie privée","Analyse","Mesure publicitaire","Active d’abord l’analyse.","Fermer"],"ads":"Facultatif : autoriser Google à mesurer si une annonce a conduit à une pratique terminée. Sans cookies publicitaires ni annonces personnalisées. Pour retirer ton consentement, décoche la case et enregistre les réglages d’analyse.","settings":"Paramètres d’analyse","save":"Enregistrer les choix","refuse":"Nécessaires uniquement"},"id":{"short":["Dukung","Privasi","Analitik","Pengukuran iklan","Aktifkan analitik terlebih dahulu.","Tutup"],"ads":"Opsional: izinkan Google mengukur apakah iklan menghasilkan latihan yang selesai. Tanpa cookie iklan atau iklan yang dipersonalisasi. Untuk menarik persetujuan, hapus centang dan simpan pengaturan analitik.","settings":"Pengaturan analitik","save":"Simpan pilihan","refuse":"Hanya yang diperlukan"}},{"ru":["Помоги нам стать лучше","Google Analytics помогает нам улучшать мирное образование и измерять эффективность наших объявлений. Аналитические cookie — только с твоего согласия. Без персонализации рекламы.","Разрешить всё","Настройки","Назад","Подробнее"],"en":["Help us improve","Google Analytics helps us improve peace education and measure the effectiveness of our ads. Analytics cookies are used only with your permission. No personalized ads.","Allow all","Settings","Back","Learn more"],"uk":["Допоможи нам стати кращими","Google Analytics допомагає нам покращувати мирну освіту й вимірювати ефективність наших оголошень. Аналітичні cookie — лише за твоєю згодою. Без персоналізації реклами.","Дозволити все","Налаштування","Назад","Докладніше"],"es":["Ayúdanos a mejorar","Google Analytics nos ayuda a mejorar la educación para la paz y a medir la eficacia de nuestros anuncios. Solo usamos cookies de analítica con tu permiso. Sin anuncios personalizados.","Permitir todo","Ajustes","Atrás","Más información"],"pt-br":["Ajude-nos a melhorar","O Google Analytics nos ajuda a melhorar a educação para a paz e medir a eficácia dos nossos anúncios. Cookies de análise só com sua autorização. Sem anúncios personalizados.","Permitir tudo","Configurações","Voltar","Saiba mais"],"pt-pt":["Ajuda-nos a melhorar","O Google Analytics ajuda-nos a melhorar a educação para a paz e a medir a eficácia dos nossos anúncios. Cookies de análise só com a tua autorização. Sem anúncios personalizados.","Permitir tudo","Definições","Voltar","Saber mais"],"fr":["Aide-nous à nous améliorer","Google Analytics nous aide à améliorer l’éducation à la paix et à mesurer l’efficacité de nos annonces. Les cookies d’analyse ne sont utilisés qu’avec ton accord. Sans publicité personnalisée.","Tout autoriser","Paramètres","Retour","En savoir plus"],"id":["Bantu kami menjadi lebih baik","Google Analytics membantu kami meningkatkan pendidikan perdamaian dan mengukur efektivitas iklan kami. Cookie analitik hanya digunakan dengan izinmu. Tanpa iklan yang dipersonalisasi.","Izinkan semua","Pengaturan","Kembali","Pelajari lebih lanjut"]});</script>
 </body>
 </html>
