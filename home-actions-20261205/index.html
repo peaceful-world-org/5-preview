@@ -3335,6 +3335,9 @@ html[data-pw-theme="dark"] #pwR3AdsConsent .pw-consent-policy a{color:#E5D4AC}
 </style>
 
 <style id="pwHomeActionsPreviewCss">
+/* Preview dock must not obscure the final creator credit. */
+html[data-pw-focus-pilot] #home .home-stack--cards,#home .home-stack--cards{padding-bottom:calc(24px + var(--review-dock-height,64px) + env(safe-area-inset-bottom,0px))}
+#home #pwCreatorCredit{flex-shrink:0}
 /* The 5 is the product mark. Peaceful World is a quiet creator credit. */
 html[data-pw-focus-pilot] #home .home-stack--cards,#home .home-stack--cards{padding-top:clamp(28px,4.5dvh,44px)}
 #home #pwCreatorCredit{width:100%;display:flex;justify-content:center;align-items:center;margin:22px auto 0;padding:0 12px;box-sizing:border-box}
